@@ -9,14 +9,14 @@ Apply these modules to the attached **1,844-line** v1 source on an Arduino Mega 
 | **Existing TDS board** | **A1** analog input | Keep the original ADC reference and sensor supply. Check that the analog output stays in the Mega ADC range. |
 | **Existing DS18B20** | **D9** 1-Wire data | Keep D9. For a bare, three-wire 5 V probe, use a 4.7 kΩ data-to-5 V pull-up as a starting point. Verify the breakout and wiring first. |
 | **Existing buzzer** | **D8**, active high | Keep the existing driver and supply. Use a transistor driver if the buzzer exceeds the GPIO rating. |
-| **Turbidity** | A0 analog input | Power the interface board as specified. Confirm its output is within 0–5 V at A0. This build reports ADC counts. |
+| **Turbidity** | **A0** analog input | Power the interface board as specified. Confirm its output is within 0–5 V at A0. This build reports ADC counts. |
 | **GPS** | Hardware Serial1, GPS TX → Mega RX1 **D19**. Optional Mega TX1 **D18** → GPS RX | Default 9,600 baud. Use the breakout's rated supply and UART logic. Level-shift D18 if GPS RX is 3.3 V. One-way NMEA only needs RX1 and common ground. |
 | **SX1268 raw SPI** | **D49** NSS, **D2** DIO1, **D48** NRST, **D47** BUSY. Shared **D50** MISO, **D51** MOSI, **D52** SCK, or equivalent ICSP SPI pins | Use a dedicated, regulated 3.3 V supply for a 3.3 V module. Translate Mega outputs SCK/MOSI/NSS/NRST down to 3.3 V. Use a compatible receiver or up-translator for MISO/DIO1/BUSY. Follow the exact carrier schematic for oscillator and RF switching. A UART-only modem board requires a different driver. |
 | **MicroSD over SPI** | **D53** CS, D50 MISO, D51 MOSI, D52 SCK | A bare card needs 3.3 V power and signaling. Use a Mega-compatible breakout or SPI level shifting. Verify its MISO output is high impedance with CS high. Keep D53 configured as output. |
 | **DS3231** | D20 SDA, D21 SCL, fixed **0x68** | Use a compatible breakout and battery. Check the module's charging circuitry before fitting a coin cell. |
 | **Existing MPU6050** | D20/D21, **0x69** with **AD0 high** | Tie AD0 to the MPU breakout's logic rail, normally 3.3 V. If you previously used 0x68, move AD0 before connecting the RTC. |
-| **BME280** | D20/D21, 0x76 or 0x77 | Bare sensor and logic are 3.3 V class. Use a translated I²C bus or a breakout with built-in translation. |
-| **GY-271** | D20/D21, QMC5883L 0x0D or HMC5883L 0x1E | Verify the chip and the breakout logic voltage. Mount it away from magnets, battery leads, buzzer and radio current loops. |
+| **BME280** | **D20/D21**, 0x76 or 0x77 | Bare sensor and logic are 3.3 V class. Use a translated I²C bus or a breakout with built-in translation. |
+| **GY-271** | **D20/D21**, QMC5883L 0x0D or HMC5883L 0x1E | Verify the chip and the breakout logic voltage. Mount it away from magnets, battery leads, buzzer and radio current loops. |
 | **Existing MPR121 leak pads** | D20/D21, 0x5A–0x5D. Keep ELE0–2 if those are your wired pads. | Bare chip is 3.3 V class. Put it on the low-voltage side of the I²C translator. Keep the original 12/6 touch and release settings as the starting calibration. |
 | **White LED MOSFET** | **D7** gate, repurposed from the old modem. D10 and D11 are freed. | Disconnect the GSM circuit from D7 first. For a small indicator, wire +5 V → 330 Ω series resistor → LED anode, LED cathode → drain, source → common GND. Use a logic-level N-MOSFET with about 100–220 Ω at the gate and a 10 kΩ gate-to-GND pull-down. Use the LED module's rated driver for a high-power lamp. |
 
