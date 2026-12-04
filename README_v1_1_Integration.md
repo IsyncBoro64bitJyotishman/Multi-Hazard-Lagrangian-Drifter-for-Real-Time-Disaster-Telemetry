@@ -1,4 +1,4 @@
-# AERONYX Lagrangian drifter buoy v1.1
+# Aquadrifter Lagrangian drifter buoy v1.1
 
 Apply these modules to the attached **1,844-line** v1 source on an Arduino Mega 2560. The integration preserves the v1 ADC reference, 31-sample median, 40 ms TDS sampling interval, temperature bounds, TDS polynomial, and compensation constants. The original 1 Hz USB water-quality CSV remains available with `c`. The DS18B20 conversion now runs between loop passes, with a scratchpad CRC check and the original °C scaling. Use the probe in three-wire, externally powered mode.
 
